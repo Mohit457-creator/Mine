@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Landing Page</title>
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            color: #764ba2;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        #message {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="main-title">Launch Ready.</h1>
+        <p>We are building something amazing. Be the first to know when we go live.</p>
+        
+        <button class="btn" onclick="celebrate()">Notify Me</button>
+        
+        <div id="message"></div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+        function celebrate() {
+            const msg = document.getElementById('message');
+            const title = document.getElementById('main-title');
+            
+            // Change text content
+            msg.innerHTML = "✨ Awesome! We'll keep you posted.";
+            title.style.color = "#ffd700"; // Change title to Gold
+            
+            // Log to console just for fun
+            console.log("User clicked the notify button!");
+
+            // Simple timeout to reset message
+            setTimeout(() => {
+                msg.innerHTML = "";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
